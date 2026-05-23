@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Virelai — Tali's Creative Universe</title>
+  <meta name="description" content="A living world of art, wellness, storytelling, and magic — enter Virelai."/>
+  <meta property="og:title" content="Virelai"/>
+  <meta property="og:description" content="A living world of art, wellness, storytelling, and magic — enter Virelai."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="./reference%20images/2349674F-8CE6-4F4A-905F-4D199AC34151.PNG"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Jost:wght@300;400;500&family=IM+Fell+English+SC&display=swap" rel="stylesheet"/>
+
+  <style>
+  /* ═══════════════════════════════════════
+     VARIABLES
+  ═══════════════════════════════════════ */
+  :root {
+    --deep-forest: #1a2a1e;
+    --moss:        #4a7c59;
+    --gold:        #d4a843;
+    --mist:        #c8d8c0;
+    --mauve:       #6b4f72;
+    --cream:       #f0ead6;
+    --plum:        #2e1a2e;
+    --navy:        #0d1e35;
+  }
+
+  /* ═══════════════════════════════════════
+     RESET + BASE
+  ═══════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--plum);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ═══════════════════════════════════════
+     LAYER 1 — BACKGROUND
+  ═══════════════════════════════════════ */
+  #bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 3.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  .bg-slide.active { opacity: 1; }
+  /* darkening blend overlay */
+  #bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg,
+        rgba(13, 30, 53, 0.55)   0%,
+        rgba(26, 42, 30, 0.35)  40%,
+        rgba(10, 18, 12, 0.70) 100%);
+  }
+
+  /* ═══════════════════════════════════════
+     LAYER 2 — FAIRY LIGHTS CANVAS
+  ═══════════════════════════════════════ */
+  #fairy-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════
+     LAYER 3 — WATER
+  ═══════════════════════════════════════ */
+  #water-layer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 26vh;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .water-svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .wave { fill-opacity: 0.13; }
+  .wave-a { fill: #3a8890; animation: wSwayA 7s  ease-in-out infinite; }
+  .wave-b { fill: #2a6a90; animation: wSwayB 11s ease-in-out infinite; fill-opacity: 0.09; }
+  .wave-c { fill: #4a9870; animation: wSwayC 15s ease-in-out infinite; fill-opacity: 0.06; }
+  .wave-sheen {
+    fill: none;
+    stroke: rgba(120, 220, 200, 0.22);
+    stroke-width: 0.8;
+    animation: wSwayA 7s ease-in-out infinite;
+  }
+  @keyframes wSwayA { 0%,100%{transform:translateX(0)}     50%{transform:translateX(-1.5%)} }
+  @keyframes wSwayB { 0%,100%{transform:translateX(0)}     50%{transform:translateX(2%)}    }
+  @keyframes wSwayC { 0%,100%{transform:translateX(0)}     50%{transform:translateX(-2.5%)} }
+
+  /* ═══════════════════════════════════════
+     LAYER 4 — FOG
+  ═══════════════════════════════════════ */
+  #fog-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .fog {
+    position: absolute;
+    width: 150%;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+      rgba(200,216,192,0.07) 0%,
+      rgba(200,216,192,0.025) 45%,
+      transparent 70%);
+  }
+  .fog-1 { top: 28%; left: -40%; animation: fogA 32s ease-in-out infinite; }
+  .fog-2 { top: 55%; left: -20%; animation: fogB 44s ease-in-out infinite; opacity: 0.75; }
+  .fog-3 { top: 14%; left: -10%; animation: fogC 55s ease-in-out infinite; opacity: 0.45; height: 130px; }
+  @keyframes fogA { 0%{transform:translateX(0)} 60%{transform:translateX(80vw)} 100%{transform:translateX(110vw)} }
+  @keyframes fogB { 0%,100%{transform:translateX(0)} 50%{transform:translateX(85vw)} }
+  @keyframes fogC { 0%,100%{transform:translateX(0) translateY(0)} 40%{transform:translateX(50vw) translateY(-15px)} 80%{transform:translateX(90vw) translateY(8px)} }
+
+  /* ═══════════════════════════════════════
+     LAYER 3b — LEAF PARTICLES
+  ═══════════════════════════════════════ */
+  #leaf-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .leaf {
+    position: absolute;
+    bottom: -30px;
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: floatLeaf linear infinite;
+  }
+  @keyframes floatLeaf {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    8%   { opacity: 0.65; }
+    88%  { opacity: 0.28; }
+    100% { transform: translateY(-108vh) translateX(var(--drift,60px)) rotate(500deg); opacity: 0; }
+  }
+
+  /* ═══════════════════════════════════════
+     LAYER 5 — CONTENT
+  ═══════════════════════════════════════ */
+  #content { position: relative; z-index: 5; }
+
+  /* ═══════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(32px);
+    animation: heroRise 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  }
+  @keyframes heroRise { to { opacity: 1; transform: translateY(0); } }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 13vw, 11.5rem);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    line-height: 0.85;
+    color: var(--cream);
+    text-shadow:
+      0 0  28px rgba(212,168, 67, 0.95),
+      0 0  65px rgba(212,168, 67, 0.55),
+      0 0 120px rgba(212,168, 67, 0.28),
+      0 0 200px rgba(212,168, 67, 0.12);
+    user-select: none;
+  }
+
+  /* EDIT: tagline */
+  .hero-tagline {
+    font-family: 'IM Fell English SC', serif;
+    font-size: clamp(0.7rem, 1.8vw, 1.05rem);
+    letter-spacing: 0.38em;
+    color: var(--mist);
+    margin-top: 2rem;
+    opacity: 0.78;
+  }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.42em;
+    color: var(--gold);
+    opacity: 0;
+    animation: cueAppear 1s ease 2.6s forwards;
+  }
+  .scroll-cue::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: lineBreath 2.6s ease-in-out infinite;
+  }
+  @keyframes cueAppear { to { opacity: 0.5; } }
+  @keyframes lineBreath {
+    0%,100% { opacity: 0.55; transform: scaleY(1);   }
+    50%     { opacity: 0.18; transform: scaleY(0.65); }
+  }
+
+  /* ═══════════════════════════════════════
+     BOTANICALS
+  ═══════════════════════════════════════ */
+  .botanical {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.2;
+    will-change: transform;
+  }
+  .botanical-l { left:  1%; transform: translateY(-50%) scaleX(-1); }
+  .botanical-r { right: 1%; }
+  @media (max-width: 960px)  { .botanical { opacity: 0.11; } }
+  @media (max-width: 600px)  { .botanical { display: none; } }
+
+  /* ═══════════════════════════════════════
+     LINK HUB
+  ═══════════════════════════════════════ */
+  #link-hub {
+    padding: 8rem 2rem 5rem;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 3.8rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+  }
+
+  /* ═══════════════════════════════════════
+     CARDS
+  ═══════════════════════════════════════ */
+  .card {
+    background: rgba(18, 34, 22, 0.52);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(212,168,67,0.16);
+    border-radius: 18px;
+    padding: 2.2rem 2rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      transform    0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow   0.42s ease,
+      border-color 0.42s ease;
+    box-shadow:
+      0 3px 22px rgba(0,0,0,0.38),
+      inset 0 1px 0 rgba(212,168,67,0.07);
+  }
+  /* shimmer sweep */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 55%; height: 100%;
+    background: linear-gradient(108deg,
+      transparent 30%,
+      rgba(212,168,67,0.07) 50%,
+      transparent 70%);
+    transition: left 0.75s ease;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(212,168,67,0.42);
+    box-shadow:
+      0 18px 52px rgba(0,0,0,0.48),
+      0  0   42px rgba(212,168, 67,0.13),
+      inset 0 1px 0 rgba(212,168,67,0.22);
+  }
+  .card:hover::before { left: 145%; }
+
+  .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 7px rgba(212,168,67,0.55));
+  }
+  .card-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 0.55rem;
+    line-height: 1.45;
+  }
+  .card-desc {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--mist);
+    opacity: 0.78;
+    line-height: 1.65;
+  }
+  .card-tag {
+    display: inline-block;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--moss);
+    margin-top: 1.15rem;
+    opacity: 0.9;
+  }
+
+  /* social row */
+  .card-social {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem 2rem 1.8rem;
+  }
+  .card-social-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 1.3rem;
+  }
+  .social-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+  .social-link {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    color: var(--mist);
+    text-decoration: none;
+    opacity: 0.72;
+    transition: color 0.25s, opacity 0.25s;
+  }
+  .social-link:hover { color: var(--gold); opacity: 1; }
+  .social-sep { color: var(--gold); opacity: 0.22; user-select: none; font-size: 0.85rem; }
+
+  /* reserve slot */
+  .card-reserve {
+    grid-column: 1 / -1;
+    max-width: 350px;
+    width: 100%;
+    justify-self: center;
+    opacity: 0.42;
+    border-style: dashed;
+    cursor: default;
+  }
+  .card-reserve:hover {
+    transform: none;
+    box-shadow: 0 3px 22px rgba(0,0,0,0.38);
+    border-color: rgba(212,168,67,0.16);
+  }
+  .card-reserve:hover::before { left: -100%; }
+
+  /* coming-soon card variant — muted, gently pulsing border */
+  .card-coming-soon {
+    opacity: 0.58;
+    cursor: default;
+    animation: csBreath 4.5s ease-in-out infinite;
+  }
+  .card-coming-soon:hover {
+    transform: none;
+    box-shadow: 0 3px 22px rgba(0,0,0,0.38), inset 0 1px 0 rgba(212,168,67,0.07);
+    border-color: rgba(200,216,192,0.18);
+  }
+  .card-coming-soon:hover::before { left: -100%; }
+  .card-coming-soon .card-title { color: var(--mist); }
+  .card-coming-soon .card-tag   { color: rgba(200,216,192,0.48); }
+  .card-coming-soon .card-icon  { filter: drop-shadow(0 0 5px rgba(200,216,192,0.32)); }
+  @keyframes csBreath {
+    0%,100% { border-color: rgba(200,216,192,0.07); }
+    50%     { border-color: rgba(200,216,192,0.22); }
+  }
+
+  /* graveyard card — darker, purple-ash tone */
+  .card-graveyard {
+    background: rgba(18, 10, 28, 0.62);
+    border-color: rgba(107,79,114,0.22);
+  }
+  .card-graveyard:hover {
+    border-color: rgba(140,100,162,0.55);
+    box-shadow:
+      0 18px 52px rgba(0,0,0,0.52),
+      0  0   44px rgba(107,79,114,0.20),
+      inset 0 1px 0 rgba(140,100,162,0.22);
+  }
+  .card-graveyard::before {
+    background: linear-gradient(108deg,
+      transparent 30%,
+      rgba(107,79,114,0.08) 50%,
+      transparent 70%);
+  }
+  .card-graveyard .card-title { color: #b89cc8; }
+  .card-graveyard .card-icon  { filter: drop-shadow(0 0 8px rgba(107,79,114,0.70)); }
+  .card-graveyard .card-tag   { color: rgba(140,100,162,0.78); }
+
+  /* threading hour — centered, spans full grid width */
+  .card-threading {
+    grid-column: 1 / -1;
+    max-width: 420px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  /* social icon pills */
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.48rem 1.1rem 0.48rem 0.82rem;
+    background: rgba(18, 34, 22, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(212,168,67,0.14);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--mist);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    opacity: 0.78;
+    transition: color 0.28s, opacity 0.28s, border-color 0.28s, box-shadow 0.28s, transform 0.28s;
+  }
+  .social-pill svg {
+    width: 15px; height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+  .social-pill:hover {
+    color: var(--gold);
+    border-color: rgba(212,168,67,0.42);
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(212,168,67,0.16);
+    transform: translateY(-2px);
+  }
+
+  /* ═══════════════════════════════════════
+     ABOUT STRIP
+  ═══════════════════════════════════════ */
+  #about {
+    position: relative;
+    padding: 7rem 2rem;
+    overflow: hidden;
+    background: linear-gradient(180deg,
+      transparent          0%,
+      rgba(26,42,30,0.58) 18%,
+      rgba(46,26,46,0.42) 82%,
+      transparent         100%);
+  }
+  #about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 65% at 12% 50%, rgba(74,124,89,0.11) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 55% at 88% 50%, rgba(107,79,114,0.09) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .about-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .orn-rule {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 2.8rem;
+  }
+  .orn-rule.btm { margin: 2.8rem auto 0; }
+
+  /* EDIT: bio text */
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 2.8vw, 1.6rem);
+    line-height: 1.78;
+    color: var(--mist);
+    opacity: 0.88;
+  }
+
+  /* ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ */
+  footer {
+    position: relative;
+    padding: 4rem 2rem 4.5rem;
+    background: rgba(14, 22, 16, 0.93);
+    border-top: 1px solid rgba(212,168,67,0.07);
+    overflow: hidden;
+  }
+  #constellation {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .footer-inner {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  /* EDIT: footer brand */
+  .footer-brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.48em;
+    color: var(--gold);
+    opacity: 0.52;
+    margin-bottom: 0.75rem;
+  }
+  /* EDIT: copyright */
+  .footer-copy {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--mist);
+    opacity: 0.28;
+    letter-spacing: 0.14em;
+  }
+
+  /* ═══════════════════════════════════════
+     STAR TWINKLE
+  ═══════════════════════════════════════ */
+  @keyframes starTwinkle {
+    0%,100% { opacity: 0.85; }
+    50%     { opacity: 0.12; }
+  }
+
+  /* ═══════════════════════════════════════
+     SCROLL REVEAL
+  ═══════════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ═══════════════════════════════════════
+     VIDEO REEL SECTION
+  ═══════════════════════════════════════ */
+  #virelai-reel {
+    padding: 3rem 2rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .reel-eyebrow {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    margin-bottom: 2.4rem;
+    opacity: 0.75;
+    text-transform: uppercase;
+  }
+  .video-panel {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(18, 34, 22, 0.52);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgba(212,168,67,0.18);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow:
+      0 6px 40px rgba(0,0,0,0.45),
+      0 0  70px rgba(212,168,67,0.07),
+      inset 0 1px 0 rgba(212,168,67,0.10);
+  }
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ═══════════════════════════════════════
+     CONTACT SECTION
+  ═══════════════════════════════════════ */
+  #contact {
+    padding: 4rem 2rem 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-eyebrow {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    opacity: 0.75;
+    text-transform: uppercase;
+  }
+  .contact-card {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(18, 34, 22, 0.52);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(212,168,67,0.16);
+    border-radius: 18px;
+    padding: 0.4rem 0;
+    animation: csBreath 4.5s ease-in-out infinite;
+    box-shadow: 0 4px 28px rgba(0,0,0,0.38), inset 0 1px 0 rgba(212,168,67,0.07);
+    overflow: hidden;
+  }
+  .contact-item {
+    display: grid;
+    grid-template-columns: 22px 68px 1fr;
+    align-items: center;
+    gap: 0 1rem;
+    padding: 1rem 1.8rem;
+    border-bottom: 1px solid rgba(212,168,67,0.06);
+    transition: background 0.25s;
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover { background: rgba(212,168,67,0.04); }
+  .contact-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .contact-icon-wrap svg {
+    width: 15px; height: 15px;
+    fill: var(--gold);
+    opacity: 0.65;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--moss);
+    opacity: 0.9;
+  }
+  .contact-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--mist);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: color 0.22s, opacity 0.22s;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .contact-link:hover { color: var(--gold); opacity: 1; }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+  @media (max-width: 640px) {
+    .card-grid          { grid-template-columns: 1fr; }
+    #link-hub           { padding: 5rem 1.2rem 3rem; }
+    .card-social        { padding: 1.6rem 1.2rem 1.4rem; }
+    .social-row         { gap: 0.4rem 1.2rem; }
+    .contact-item       { grid-template-columns: 20px 58px 1fr; gap: 0 0.7rem; padding: 0.9rem 1.2rem; }
+  }
+
+  /* ═══════════════════════════════════════
+     REDUCED MOTION
+  ═══════════════════════════════════════ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .hero-inner { opacity: 1; transform: none; }
+    .scroll-cue { opacity: 0.45; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LAYER 1 · BACKGROUND IMAGES
+     EDIT: swap any bg-slide data-bg paths to change backgrounds
+══════════════════════════════════════ -->
+<div id="bg-layer">
+  <div class="bg-slide active"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_47_20%20PM.PNG"></div>
+  <div class="bg-slide"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_39_50%20PM.PNG"></div>
+  <div class="bg-slide"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_49_17%20PM.PNG"></div>
+  <div class="bg-slide"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_48_41%20PM.PNG"></div>
+  <div class="bg-slide"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_40_18%20PM.PNG"></div>
+  <div class="bg-slide"
+       data-bg="./reference%20images/ChatGPT%20Image%20Aug%2022,%202025,%2001_46_43%20PM.jpg"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LAYER 2 · FAIRY LIGHTS
+══════════════════════════════════════ -->
+<canvas id="fairy-canvas"></canvas>
+
+<!-- ══════════════════════════════════════
+     LAYER 3 · WATER
+══════════════════════════════════════ -->
+<div id="water-layer">
+  <svg class="water-svg" viewBox="0 0 1440 240" preserveAspectRatio="none"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#162838" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0c2030" stop-opacity="0.88"/>
+      </linearGradient>
+      <linearGradient id="iri" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#3a8890"/>
+        <stop offset="40%"  stop-color="#2a6a7a"/>
+        <stop offset="70%"  stop-color="#4a9870"/>
+        <stop offset="100%" stop-color="#6b4f72"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,70 C360,30 720,110 1080,70 C1260,50 1380,90 1440,70 L1440,240 L0,240 Z"
+          fill="url(#wg)" opacity="0.5"/>
+    <path class="wave wave-a"
+          d="M0,105 C200,65 400,145 600,105 C800,65 1000,145 1200,105 C1320,85 1390,125 1440,105 L1440,240 L0,240 Z"/>
+    <path class="wave wave-b"
+          d="M0,128 C180,92 360,164 540,128 C720,92 900,164 1080,128 C1260,92 1380,148 1440,128 L1440,240 L0,240 Z"/>
+    <path class="wave wave-c"
+          d="M0,152 C240,122 480,182 720,152 C960,122 1200,182 1440,152 L1440,240 L0,240 Z"/>
+    <path class="wave-sheen"
+          d="M0,100 C200,60 400,140 600,100 C800,60 1000,140 1200,100 C1320,80 1390,120 1440,100"/>
+    <!-- iridescent sheen band -->
+    <path d="M0,108 C200,68 400,148 600,108 C800,68 1000,148 1200,108 C1320,88 1390,128 1440,108"
+          fill="none" stroke="url(#iri)" stroke-width="1.2" opacity="0.2"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════
+     LAYER 4 · FOG
+══════════════════════════════════════ -->
+<div id="fog-layer" aria-hidden="true">
+  <div class="fog fog-1"></div>
+  <div class="fog fog-2"></div>
+  <div class="fog fog-3"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LAYER 3b · LEAF PARTICLES
+══════════════════════════════════════ -->
+<div id="leaf-layer" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════
+     LAYER 5 · CONTENT
+══════════════════════════════════════ -->
+<div id="content">
+
+  <!-- ─────── HERO ─────── -->
+  <section id="hero">
+
+    <!-- botanical left (mirrored right in CSS) -->
+    <svg class="botanical botanical-l" width="260" height="580"
+         viewBox="0 0 260 580" fill="none"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M130,575 C128,492 118,405 104,322 C90,239 74,164 56,100 C46,65 36,40 22,14"
+            stroke="#4a7c59" stroke-width="2.3" fill="none"/>
+      <!-- fronds left -->
+      <path d="M108,375 C86,354 56,356 34,368"  stroke="#4a7c59" stroke-width="1.6" fill="none"/>
+      <path d="M98,322 C74,300 42,302 20,314"   stroke="#4a7c59" stroke-width="1.5" fill="none"/>
+      <path d="M90,270 C64,246 32,248 12,260"   stroke="#4a7c59" stroke-width="1.4" fill="none"/>
+      <path d="M80,218 C57,197 28,199 10,210"   stroke="#4a7c59" stroke-width="1.3" fill="none"/>
+      <path d="M70,168 C50,148 24,150  8,161"   stroke="#4a7c59" stroke-width="1.2" fill="none"/>
+      <path d="M58,122 C42,104 20,106  6,116"   stroke="#4a7c59" stroke-width="1.0" fill="none"/>
+      <!-- fronds right -->
+      <path d="M114,362 C134,342 162,344 180,355" stroke="#4a7c59" stroke-width="1.4" fill="none"/>
+      <path d="M104,310 C122,290 148,292 164,303" stroke="#4a7c59" stroke-width="1.3" fill="none"/>
+      <path d="M95,260 C110,241 133,242 148,253"  stroke="#4a7c59" stroke-width="1.2" fill="none"/>
+      <path d="M85,210 C99,192 120,193 133,204"   stroke="#4a7c59" stroke-width="1.1" fill="none"/>
+      <!-- leaf blobs left -->
+      <ellipse cx="36" cy="365" rx="11" ry="5"   transform="rotate(-20 36 365)"   fill="#4a7c59" opacity="0.46"/>
+      <ellipse cx="22" cy="311" rx="10" ry="4.5" transform="rotate(-23 22 311)"   fill="#4a7c59" opacity="0.40"/>
+      <ellipse cx="13" cy="257" rx="9"  ry="4"   transform="rotate(-26 13 257)"   fill="#4a7c59" opacity="0.36"/>
+      <ellipse cx="10" cy="207" rx="8"  ry="3.7" transform="rotate(-29 10 207)"   fill="#4a7c59" opacity="0.32"/>
+      <ellipse cx=" 8" cy="158" rx="7"  ry="3.2" transform="rotate(-31  8 158)"   fill="#4a7c59" opacity="0.28"/>
+      <!-- leaf blobs right -->
+      <ellipse cx="178" cy="352" rx="10" ry="4.5" transform="rotate(20 178 352)"  fill="#4a7c59" opacity="0.34"/>
+      <ellipse cx="162" cy="300" rx="9"  ry="4"   transform="rotate(23 162 300)"  fill="#4a7c59" opacity="0.29"/>
+      <!-- teardrop leaves near tip -->
+      <path d="M56,100 C47,80 34,73 30,81 C26,89 33,101 47,102 C57,103 60,92 56,100Z"
+            fill="#4a7c59" opacity="0.4"/>
+      <path d="M44,68 C37,52 27,47 24,54 C21,61 28,71 40,72 C49,73 47,63 44,68Z"
+            fill="#4a7c59" opacity="0.32"/>
+      <path d="M30,40 C24,27 16,23 14,29 C12,35 18,44 29,44 C36,44 33,36 30,40Z"
+            fill="#4a7c59" opacity="0.24"/>
+    </svg>
+
+    <!-- botanical right -->
+    <svg class="botanical botanical-r" width="260" height="580"
+         viewBox="0 0 260 580" fill="none"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M130,575 C132,492 142,405 156,322 C170,239 186,164 204,100 C214,65 224,40 238,14"
+            stroke="#4a7c59" stroke-width="2.3" fill="none"/>
+      <path d="M152,375 C174,354 204,356 226,368"  stroke="#4a7c59" stroke-width="1.6" fill="none"/>
+      <path d="M162,322 C186,300 218,302 240,314"  stroke="#4a7c59" stroke-width="1.5" fill="none"/>
+      <path d="M170,270 C196,246 228,248 248,260"  stroke="#4a7c59" stroke-width="1.4" fill="none"/>
+      <path d="M180,218 C203,197 232,199 250,210"  stroke="#4a7c59" stroke-width="1.3" fill="none"/>
+      <path d="M190,168 C210,148 236,150 252,161"  stroke="#4a7c59" stroke-width="1.2" fill="none"/>
+      <path d="M202,122 C218,104 240,106 254,116"  stroke="#4a7c59" stroke-width="1.0" fill="none"/>
+      <path d="M146,362 C126,342  98,344  80,355"  stroke="#4a7c59" stroke-width="1.4" fill="none"/>
+      <path d="M156,310 C138,290 112,292  96,303"  stroke="#4a7c59" stroke-width="1.3" fill="none"/>
+      <path d="M165,260 C150,241 127,242 112,253"  stroke="#4a7c59" stroke-width="1.2" fill="none"/>
+      <path d="M175,210 C161,192 140,193 127,204"  stroke="#4a7c59" stroke-width="1.1" fill="none"/>
+      <ellipse cx="224" cy="365" rx="11" ry="5"   transform="rotate(20 224 365)"   fill="#4a7c59" opacity="0.46"/>
+      <ellipse cx="238" cy="311" rx="10" ry="4.5" transform="rotate(23 238 311)"   fill="#4a7c59" opacity="0.40"/>
+      <ellipse cx="247" cy="257" rx="9"  ry="4"   transform="rotate(26 247 257)"   fill="#4a7c59" opacity="0.36"/>
+      <ellipse cx="250" cy="207" rx="8"  ry="3.7" transform="rotate(29 250 207)"   fill="#4a7c59" opacity="0.32"/>
+      <ellipse cx="252" cy="158" rx="7"  ry="3.2" transform="rotate(31 252 158)"   fill="#4a7c59" opacity="0.28"/>
+      <ellipse cx=" 82" cy="352" rx="10" ry="4.5" transform="rotate(-20 82 352)"   fill="#4a7c59" opacity="0.34"/>
+      <ellipse cx=" 98" cy="300" rx="9"  ry="4"   transform="rotate(-23 98 300)"   fill="#4a7c59" opacity="0.29"/>
+      <path d="M204,100 C213,80 226,73 230,81 C234,89 227,101 213,102 C203,103 200,92 204,100Z"
+            fill="#4a7c59" opacity="0.4"/>
+      <path d="M216,68 C223,52 233,47 236,54 C239,61 232,71 220,72 C211,73 213,63 216,68Z"
+            fill="#4a7c59" opacity="0.32"/>
+      <path d="M230,40 C236,27 244,23 246,29 C248,35 242,44 231,44 C224,44 227,36 230,40Z"
+            fill="#4a7c59" opacity="0.24"/>
+    </svg>
+
+    <div class="hero-inner">
+      <h1 class="hero-name">Virelai</h1>
+      <!-- EDIT: tagline -->
+      <p class="hero-tagline">creator &middot; dreamer &middot; maker of things</p>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">wander deeper</div>
+  </section>
+
+  <!-- ─────── VIDEO REEL ─────── -->
+  <section id="virelai-reel">
+    <p class="reel-eyebrow reveal">Enter the World</p>
+    <div class="video-panel reveal">
+      <div class="video-wrapper">
+        <!-- EDIT: swap embed ID if video changes -->
+        <iframe
+          src="https://www.youtube.com/embed/7i22wrbvBjQ"
+          title="Virelai"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── LINK HUB ─────── -->
+  <section id="link-hub">
+    <!-- EDIT: section eyebrow -->
+    <p class="section-eyebrow">portals &amp; places</p>
+
+    <div class="card-grid">
+
+      <!-- Card 1: Reyne Walker Designs -->
+      <a href="https://www.redbubble.com/people/reynedesigns/shop"
+         class="card" target="_blank" rel="noopener noreferrer">
+        <span class="card-icon">🌿</span>
+        <div class="card-title">Reyne Walker Designs</div>
+        <p class="card-desc">Art &amp; Print on Demand · Original patterns for the nature-touched soul</p>
+        <span class="card-tag">Redbubble</span>
+      </a>
+
+      <!-- Card 2: Herbs & Wellness — coming soon -->
+      <div class="card card-coming-soon" aria-label="Coming soon">
+        <span class="card-icon">🌸</span>
+        <div class="card-title">Herbs &amp; Wellness</div>
+        <p class="card-desc">Digital Products · Guides, rituals &amp; botanical knowledge</p>
+        <span class="card-tag">— coming soon —</span>
+      </div>
+
+      <!-- Card 3: T and Cookies — EDIT: confirm TikTok handle if changed -->
+      <a href="https://www.tiktok.com/@t_and.cookies"
+         class="card" target="_blank" rel="noopener noreferrer">
+        <span class="card-icon">🎵</span>
+        <div class="card-title">T and Cookies</div>
+        <p class="card-desc">TikTok · Lifestyle &amp; Creativity · Slow living &amp; soft aesthetics</p>
+        <span class="card-tag">TikTok</span>
+      </a>
+
+      <!-- Card 4: Graveyard of Creation — collaborator/affiliate, purple tint -->
+      <a href="https://graveyard-of-creation.vercel.app"
+         class="card card-graveyard" target="_blank" rel="noopener noreferrer">
+        <span class="card-icon">🕸️</span>
+        <div class="card-title">Graveyard of Creation</div>
+        <p class="card-desc">Creative Portfolio · Jeffrey "Sphinx42" · Where ideas come to rest &amp; rise</p>
+        <span class="card-tag">Portfolio · Collaborator</span>
+      </a>
+
+      <!-- Card 5: The Threading Hour — coming soon, centered -->
+      <div class="card card-coming-soon card-threading" aria-label="Coming soon">
+        <span class="card-icon">📖</span>
+        <div class="card-title">The Threading Hour</div>
+        <p class="card-desc">Mythopoetic Journal · Storytelling · Stories sewn from quiet moments</p>
+        <span class="card-tag">— coming soon —</span>
+      </div>
+
+      <!-- Social links row -->
+      <div class="card card-social">
+        <p class="card-social-label">✨ &nbsp;Find me around the forest</p>
+        <div class="social-row">
+          <!-- EDIT: update hrefs if handles change -->
+          <a href="https://www.tiktok.com/@t_and.cookies"
+             class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34v-7a8.26 8.26 0 004.84 1.56V6.41a4.85 4.85 0 01-1.07-.28z"/>
+            </svg>
+            TikTok
+          </a>
+          <a href="https://www.instagram.com/talicatmeow"
+             class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://youtube.com/@virelaiart"
+             class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+            </svg>
+            YouTube
+          </a>
+        </div>
+      </div>
+
+      <!-- Reserve slot — EDIT: update when next project is ready -->
+      <div class="card card-reserve" aria-label="Coming soon">
+        <span class="card-icon">🔮</span>
+        <div class="card-title">Something New</div>
+        <p class="card-desc">A doorway not yet opened · Coming when the time is right</p>
+        <span class="card-tag">— coming soon —</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────── ABOUT ─────── -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="orn-rule"></div>
+      <p class="about-text">
+        Welcome to Virelai — a living, growing world of art,<br>
+        wellness, storytelling, and magic.<br>
+        I'm Tali: creator, dreamer, and maker of things.<br>
+        This is where all my threads come together.
+      </p>
+      <div class="orn-rule btm"></div>
+    </div>
+  </section>
+
+  <!-- ─────── CONTACT ─────── -->
+  <section id="contact">
+    <p class="contact-eyebrow reveal">Reach Through the Veil</p>
+    <div class="contact-card reveal">
+
+      <!-- EDIT: add Tali's email address here -->
+      <div class="contact-item">
+        <div class="contact-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <span class="contact-label">Email</span>
+        <a href="mailto:promogirltal@gmail.com" class="contact-link">click here to email</a>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34v-7a8.26 8.26 0 004.84 1.56V6.41a4.85 4.85 0 01-1.07-.28z"/>
+          </svg>
+        </div>
+        <span class="contact-label">TikTok</span>
+        <a href="https://www.tiktok.com/@t_and.cookies"
+           class="contact-link" target="_blank" rel="noopener noreferrer">@t_and.cookies</a>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <span class="contact-label">Instagram</span>
+        <a href="https://www.instagram.com/talicatmeow"
+           class="contact-link" target="_blank" rel="noopener noreferrer">@talicatmeow</a>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+          </svg>
+        </div>
+        <span class="contact-label">YouTube</span>
+        <a href="https://youtube.com/@virelaiart"
+           class="contact-link" target="_blank" rel="noopener noreferrer">@virelaiart</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────── FOOTER ─────── -->
+  <footer>
+    <div id="constellation" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">Virelai</div>
+      <p class="footer-copy">© 2025 Tali &nbsp;·&nbsp; Virelai</p>
+      <p class="footer-copy" style="margin-top:0.35rem;font-size:0.65rem;letter-spacing:0.2em;">all threads lead here</p>
+    </div>
+  </footer>
+
+</div><!-- /#content -->
+
+<script>
+/* ══════════════════════════════════════════════
+   FAIRY LIGHTS CANVAS
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const canvas  = document.getElementById('fairy-canvas');
+  const ctx     = canvas.getContext('2d');
+  let lights    = [];
+  let tabActive = true;
+
+  const PALETTES = [
+    [255, 255, 200],  // warm white
+    [212, 168,  67],  // gold
+    [200, 216, 192],  // mist-green
+    [180, 160, 220],  // lavender
+    [255, 205, 130],  // amber
+    [140, 210, 200],  // teal
+  ];
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  class Light {
+    constructor(scatterY) {
+      this.reset(scatterY);
+    }
+    reset(scatterY) {
+      this.x      = Math.random() * canvas.width;
+      this.y      = scatterY ? Math.random() * canvas.height : canvas.height + 15;
+      this.cr     = Math.random() * 2    + 1.0;               /* core radius */
+      this.gr     = this.cr * (Math.random() * 5 + 4.5);      /* glow radius */
+      this.rgb    = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      this.baseA  = Math.random() * 0.42 + 0.22;
+      this.a      = this.baseA;
+      this.vy     = -(Math.random() * 0.26 + 0.07);
+      this.vx     = (Math.random() - 0.5) * 0.16;
+      this.t      = Math.random() * Math.PI * 2;
+      this.ts     = Math.random() * 0.016 + 0.006;
+      this.amp    = Math.random() * 1.1   + 0.4;
+      this.flick  = Math.random() > 0.58;
+      this.fp     = Math.random() * Math.PI * 2;
+      this.fs     = Math.random() * 0.11 + 0.04;
+    }
+    update() {
+      this.t  += this.ts;
+      this.fp += this.fs;
+      this.x  += this.vx + Math.sin(this.t * 0.62) * this.amp * 0.07;
+      this.y  += this.vy + Math.cos(this.t * 0.41) * 0.11;
+      this.a   = this.flick
+        ? this.baseA * (0.32 + Math.abs(Math.sin(this.fp)) * 0.68)
+        : this.baseA * (0.64 + Math.sin(this.t) * 0.36);
+      if (this.x < -18)               this.x = canvas.width  + 18;
+      if (this.x > canvas.width + 18) this.x = -18;
+      if (this.y < -18)               this.reset(false);
+    }
+    draw() {
+      const [r, g, b] = this.rgb;
+      const g2 = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.gr);
+      g2.addColorStop(0,    `rgba(${r},${g},${b},${(this.a * 0.72).toFixed(3)})`);
+      g2.addColorStop(0.38, `rgba(${r},${g},${b},${(this.a * 0.22).toFixed(3)})`);
+      g2.addColorStop(1,    `rgba(${r},${g},${b},0)`);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.gr, 0, Math.PI * 2);
+      ctx.fillStyle = g2;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.cr, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(this.a * 2.4, 1).toFixed(3)})`;
+      ctx.fill();
+    }
+  }
+
+  function initLights() {
+    const n = Math.min(68, Math.max(28, Math.floor(window.innerWidth / 20)));
+    lights  = Array.from({ length: n }, () => new Light(true));
+  }
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!tabActive) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const l of lights) { l.update(); l.draw(); }
+  }());
+
+  resize(); initLights();
+  window.addEventListener('resize', () => { resize(); initLights(); });
+  document.addEventListener('visibilitychange', () => {
+    tabActive = document.visibilityState === 'visible';
+  });
+}());
+
+/* ══════════════════════════════════════════════
+   BACKGROUND SLIDESHOW
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const slides  = Array.from(document.querySelectorAll('.bg-slide'));
+  let current   = 0;
+
+  /* set background-image from data attribute */
+  slides.forEach(s => {
+    s.style.backgroundImage = `url("${s.dataset.bg}")`;
+  });
+
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 9000);
+}());
+
+/* ══════════════════════════════════════════════
+   PARALLAX ON SCROLL
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const bgLayer = document.getElementById('bg-layer');
+  const botL    = document.querySelector('.botanical-l');
+  const botR    = document.querySelector('.botanical-r');
+  let   ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const sy = window.scrollY;
+      bgLayer.style.transform = `translateY(-${sy * 0.18}px)`;
+      if (botL) botL.style.transform = `translateY(calc(-50% - ${sy * 0.10}px)) scaleX(-1)`;
+      if (botR) botR.style.transform = `translateY(calc(-50% - ${sy * 0.10}px))`;
+      ticking = false;
+    });
+  }, { passive: true });
+}());
+
+/* ══════════════════════════════════════════════
+   WATER MOUSE RIPPLE
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const NS  = 'http://www.w3.org/2000/svg';
+  const svg = document.querySelector('.water-svg');
+
+  document.addEventListener('mousemove', (e) => {
+    if (e.clientY < window.innerHeight * 0.74) return;
+    const wl   = document.getElementById('water-layer');
+    const rect = wl.getBoundingClientRect();
+    const cx   = ((e.clientX - rect.left) / rect.width)  * 1440;
+    const cy   = ((e.clientY - rect.top)  / rect.height) * 240;
+
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', cx);
+    c.setAttribute('cy', cy);
+    c.setAttribute('r',  '1');
+    c.setAttribute('fill',  'none');
+    c.setAttribute('stroke', 'rgba(140,225,205,0.42)');
+    c.setAttribute('stroke-width', '0.7');
+    svg.appendChild(c);
+
+    let r = 1, op = 0.42;
+    (function expand() {
+      r  += 2.8; op -= 0.013;
+      c.setAttribute('r', r);
+      c.setAttribute('stroke', `rgba(140,225,205,${op < 0 ? 0 : op.toFixed(3)})`);
+      if (op > 0) requestAnimationFrame(expand);
+      else        c.remove();
+    }());
+  });
+}());
+
+/* ══════════════════════════════════════════════
+   FLOATING LEAF PARTICLES
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const layer   = document.getElementById('leaf-layer');
+  const COLS    = [
+    'rgba(74,124,89,0.58)',
+    'rgba(95,145,85,0.42)',
+    'rgba(107,79,114,0.40)',
+    'rgba(212,168,67,0.34)',
+    'rgba(55,105,70,0.52)',
+  ];
+  for (let i = 0; i < 13; i++) {
+    const el    = document.createElement('div');
+    const sz    = Math.random() * 10 + 5;
+    const dur   = Math.random() * 13 + 12;
+    const delay = -(Math.random() * 22);
+    const left  = Math.random() * 100;
+    const drift = (Math.random() - 0.5) * 130;
+    const rot   = Math.random() * 360;
+    const col   = COLS[Math.floor(Math.random() * COLS.length)];
+    el.className = 'leaf';
+    el.style.cssText = `width:${sz}px;height:${sz*1.6}px;left:${left}%;background:${col};` +
+                       `animation-duration:${dur}s;animation-delay:${delay}s;transform:rotate(${rot}deg);`;
+    el.style.setProperty('--drift', `${drift}px`);
+    layer.appendChild(el);
+  }
+}());
+
+/* ══════════════════════════════════════════════
+   FOOTER CONSTELLATION
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const wrap = document.getElementById('constellation');
+  for (let i = 0; i < 34; i++) {
+    const s    = document.createElement('div');
+    const big  = Math.random() > 0.78;
+    const sz   = big ? 3 : (Math.random() > 0.55 ? 2 : 1);
+    const dur  = (Math.random() * 4 + 1.8).toFixed(1);
+    const del  = (Math.random() * 7).toFixed(2);
+    s.className = 'star';
+    s.style.cssText =
+      `left:${(Math.random()*100).toFixed(1)}%;` +
+      `top:${(Math.random()*100).toFixed(1)}%;` +
+      `width:${sz}px;height:${sz}px;` +
+      `box-shadow:0 0 ${big ? 7 : 3}px rgba(212,168,67,${big ? 0.9 : 0.55});` +
+      `animation:starTwinkle ${dur}s ${del}s ease-in-out infinite;`;
+    wrap.appendChild(s);
+  }
+}());
+
+/* ══════════════════════════════════════════════
+   SCROLL REVEAL — IntersectionObserver
+══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) {
+    /* fallback: just make everything visible */
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}());
+
+/* ══════════════════════════════════════════════
+   REDUCED MOTION — kill canvas if needed
+══════════════════════════════════════════════ */
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const fc = document.getElementById('fairy-canvas');
+  if (fc) fc.style.display = 'none';
+  /* also skip reveal transitions */
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>

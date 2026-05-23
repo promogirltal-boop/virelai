@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(xdg-open \"/home/nataliebraun/Desktop/claude test/index.html\")"
+    ]
+  }
+}
